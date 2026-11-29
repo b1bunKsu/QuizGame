@@ -246,6 +246,10 @@ function title(message = '') {
   gameExtension.onTitle?.();
   view.bind({
     onStart: startFromTitle,
+    onRanking: name => {
+      state.name = name;
+      new RankingView(app, button, esc).render(() => title());
+    },
     onTutorial: name => { state.name = name; TutorialManager.menu(); },
     onSettings: name => {
       state.name = name;

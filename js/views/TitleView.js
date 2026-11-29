@@ -26,7 +26,10 @@ class TitleView {
         ${this.createButton('100問チャレンジ', 'hundred')}
       </div>
       
-      ${this.createButton('設定', 'settings', 'settings-button')}
+      <div class="title-secondary-buttons">
+        ${this.createButton('設定', 'settings', 'settings-button')}
+        ${this.createButton('全国ランキング', 'ranking', 'settings-button')}
+      </div>
 
       <!-- 自己ベスト表示 -->
       <div class="title-best-score">
@@ -42,13 +45,14 @@ class TitleView {
 
   }
 
-  bind({ onStart, onSettings, onTutorial }) {
+  bind({ onStart, onSettings, onTutorial, onRanking }) {
     const modes = { standard: 'STANDARD', highspeed: 'HIGH_SPEED', hundred: 'HUNDRED_CHALLENGE' };
     this.container.querySelectorAll('[data-action]').forEach(el => {
       el.addEventListener('click', () => {
         const action = el.dataset.action;
         if (Object.hasOwn(modes, action)) onStart(modes[action]);
         else if (action === 'tutorial') onTutorial(this.container.querySelector('#name').value.trim() || 'PLAYER');
+        else if (action === 'ranking') onRanking(this.container.querySelector('#name').value.trim() || 'PLAYER');
         else if (action === 'settings') onSettings(this.container.querySelector('#name').value.trim() || 'PLAYER');
       });
     });

@@ -17,6 +17,14 @@ class RankingManager {
   // 全国ランキングへのスコア送信
   // ========================================
 
+  static async load(signal) {
+    const response = await fetch(this.api, { signal, cache: 'no-store' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (!data.success || !Array.isArray(data.ranking)) throw new Error('ランキング取得失敗');
+    return data.ranking.slice(0, 100);
+  }
+
   static async submit(score, name, correctCount, questionCount) {
     const response = await fetch(this.api, {
       method: 'POST',
