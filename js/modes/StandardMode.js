@@ -20,7 +20,7 @@ class StandardMode extends BaseGameMode {
             // 全国ランキングへ送信
             // 自己ベスト以外でも送信可能。
             // サーバー側で最高記録のみ保存する。
-            submitRanking(score, state.name)
+            submitRanking(score, state.name, state.correct, state.questions.length)
                 .then(data => {
                     console.log('全国ランキング登録結果:', data);
                 })

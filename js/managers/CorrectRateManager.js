@@ -1,6 +1,6 @@
 class CorrectRateManager {
   constructor() {
-    this.api = 'https://b1bunksu-quizgame.netlify.app/.netlify/functions/correct-rate';
+    this.api = 'https://quizgame-api.b1bunksu.workers.dev/correct-rate';
     this.sequence = 0;
     this.snapshot = null;
   }

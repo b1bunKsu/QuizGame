@@ -1,5 +1,5 @@
 class RankingManager {
-  static api = 'https://b1bunksu-quizgame.netlify.app/.netlify/functions/ranking';
+  static api = 'https://quizgame-api.b1bunksu.workers.dev/ranking';
   static getPlayerId() {
     const key = 'quizgame_web_player_id';
 
@@ -17,7 +17,7 @@ class RankingManager {
   // 全国ランキングへのスコア送信
   // ========================================
 
-  static async submit(score, name) {
+  static async submit(score, name, correctCount, questionCount) {
     const response = await fetch(this.api, {
       method: 'POST',
       headers: {
@@ -26,7 +26,9 @@ class RankingManager {
       body: JSON.stringify({
         playerId: this.getPlayerId(),
         name,
-        score
+        score,
+        correctCount,
+        questionCount
       })
     });
 

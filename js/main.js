@@ -1552,8 +1552,8 @@ function answer(value) {
 // プレイヤーIDの取得・生成
 // ========================================
 
-function submitRanking(score, name) {
-  return RankingManager.submit(score, name);
+function submitRanking(score, name, correctCount, questionCount) {
+  return RankingManager.submit(score, name, correctCount, questionCount);
 }
 
 function result(abandoned = false) {
