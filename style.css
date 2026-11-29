@@ -5282,28 +5282,176 @@ body {
     line-height: 1;
     z-index: 2;
 }
-/* 全国ランキング */
-.title-secondary-buttons { display: flex; gap: 15px; justify-content: center; }
-.ranking-screen { width: 100%; height: 100%; padding: 18px 100px; display: flex; flex-direction: column; gap: 8px; text-align: center; text-shadow: 0 2px 4px #000; }
-.ranking-heading { font-size: 42px; line-height: 1.2; }
-.ranking-heading span { display: block; font-size: 17px; color: #75e6ff; letter-spacing: 3px; }
-.ranking-columns { display: grid; grid-template-columns: 100px minmax(0,1fr) 160px 200px; align-items: center; padding: 0 20px; gap: 12px; }
-.ranking-labels { font-size: 18px; height: 28px; background: #10232cbb; border-radius: 5px; }
-.ranking-list { height: 416px; display: flex; flex-direction: column; gap: 4px; font-size: 22px; }
-.ranking-entry { height: 48px; flex-shrink: 0; background: #142b3cdd; border: 1px solid #7e9aaf; border-radius: 5px; }
-.ranking-entry.ranking-perfect { background: #493a18ee; border-color: #ffd66b; color: #ffe599; }
-.ranking-entry.ranking-own { box-shadow: inset 4px 0 #75e6ff; }
-.ranking-position { font-size: 27px; }
-.ranking-position.rank-1 { color: #ffd700; }
-.ranking-position.rank-2 { color: #d5dfe8; }
-.ranking-position.rank-3 { color: #e2a06a; }
-.ranking-player { display: flex; align-items: center; gap: 12px; min-width: 0; text-align: left; }
-.ranking-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ranking-you, .ranking-perfect-label { font-size: 13px; flex-shrink: 0; }
-.ranking-you { color: #75e6ff; }
-.ranking-perfect-label { color: #ffd700; }
-.ranking-score { text-align: right; font-size: 26px; font-variant-numeric: tabular-nums; }
-.ranking-navigation, .ranking-footer { display: flex; align-items: center; justify-content: center; gap: 24px; }
-.ranking-navigation .btn, .ranking-footer .btn { font-size: 20px; height: 48px; padding: 4px 20px; min-width: 150px; }
-.ranking-page { width: 130px; font-size: 22px; }
-.ranking-screen button:disabled { opacity: .4; cursor: default; }
+
+/* =========================================================
+   全国ランキング
+   ========================================================= */
+.title-secondary-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.ranking-screen {
+    width: 1280px;
+    height: 720px;
+    padding: 16px 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: white;
+    text-align: center;
+    text-shadow: 0 2px 5px black;
+}
+
+.ranking-heading {
+    font-size: 44px;
+    line-height: 1.15;
+}
+
+.ranking-heading span {
+    display: block;
+    font-size: 18px;
+    color: white;
+    letter-spacing: 2px;
+}
+
+.ranking-columns {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr) 150px 190px;
+    align-items: center;
+    padding: 0 20px;
+    gap: 12px;
+}
+
+.ranking-labels {
+    height: 34px;
+    flex-shrink: 0;
+    font-size: 20px;
+    background: rgba(0, 0, 0, 0.50);
+    border: 2px solid black;
+}
+
+.ranking-list {
+    height: 412px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 22px;
+}
+
+.ranking-entry {
+    height: 48px;
+    flex-shrink: 0;
+    background: rgba(0, 0, 0, 0.30);
+    border: 2px solid black;
+}
+
+.ranking-entry.ranking-perfect {
+    background: rgba(100, 70, 0, 0.40);
+    border-color: #ffd66b;
+    color: #ffe599;
+}
+
+.ranking-entry.ranking-own {
+    box-shadow: inset 5px 0 #75e6ff;
+}
+
+.ranking-position {
+    font-size: 28px;
+}
+
+.ranking-position.rank-1 {
+    color: #ffd700;
+}
+
+.ranking-position.rank-2 {
+    color: #d5dfe8;
+}
+
+.ranking-position.rank-3 {
+    color: #e2a06a;
+}
+
+.ranking-player {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    text-align: center;
+}
+
+.ranking-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ranking-you,
+.ranking-perfect-label {
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.ranking-you {
+    color: #75e6ff;
+    display: none;
+}
+
+.ranking-perfect-label {
+    color: #ffd700;
+    display: none;
+}
+
+.ranking-score {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.ranking-navigation,
+.ranking-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-shrink: 0;
+}
+
+.ranking-screen .btn {
+    min-height: 0;
+    height: 50px;
+    padding: 4px 20px;
+    font-size: 22px;
+    background: rgba(0, 0, 0, 0.30);
+    border: 2px solid black;
+    border-radius: 0;
+    text-shadow: 0 1px 3px black;
+}
+
+.ranking-navigation .btn {
+    min-width: 150px;
+}
+
+.ranking-footer .btn {
+    width: 260px;
+}
+
+.ranking-screen .btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.ranking-screen .btn:active:not(:disabled) {
+    background: rgba(255, 255, 255, 0.40);
+}
+
+.ranking-screen .btn:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+.ranking-page {
+    width: 130px;
+    font-size: 22px;
+}
