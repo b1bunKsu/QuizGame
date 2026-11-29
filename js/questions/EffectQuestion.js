@@ -501,6 +501,7 @@ function createDynamicPrismEffect({ ctx, W, H, host, textSize, drawText, shardCt
     const MIN_BLUR = 0;
     const MAX_BLUR = 3;
     const BLUR_DECAY_POWER = 1.0;
+    const BLUR_CACHE_STEP = 0.25;
 
     // 縦横方向の独立した歪み
     const MIN_STRETCH_X = 0.5;
@@ -555,9 +556,21 @@ function createDynamicPrismEffect({ ctx, W, H, host, textSize, drawText, shardCt
 
     const sx = source.getContext('2d');
 
+    // ぼかし済み画像を問題ごとに生成し、毎フレーム再利用する。
+    const blurCache = [source];
     function prepareSource() {
         sx.clearRect(0, 0, W, H);
         drawText(sx, textSize, TEXT_COLOR, false);
+        const count = Math.ceil(MAX_BLUR / BLUR_CACHE_STEP);
+        for (let i = 1; i <= count; i++) {
+            const image = blurCache[i] || document.createElement('canvas');
+            image.width = W;
+            image.height = H;
+            const bc = image.getContext('2d');
+            bc.filter = `blur(${i * BLUR_CACHE_STEP}px)`;
+            bc.drawImage(source, 0, 0);
+            blurCache[i] = image;
+        }
     }
 
     prepareSource();
@@ -857,78 +870,38 @@ function createDynamicPrismEffect({ ctx, W, H, host, textSize, drawText, shardCt
             return;
         }
 
-        for (const v of cells) {
-
-            // 全ガラス片で共通の位相
+        // 非表示中は文字の描画自体を省略する。
+        if (!introHeld && textAlpha > 0) {
             const phase = t * MOTION_SPEED;
-
-            // 移動方向を統一
-            const dx =
-                REFRACTION_X * strength
-                * Math.sin(phase)
-                * v.refractionScale;
-
-            const dy =
-                REFRACTION_Y * strength
-                * Math.cos(phase)
-                * v.refractionScale;
-
-            // 回転方向を統一
-            const angle =
-                v.rotation * strength;
-
-            // 拡大・縮小の周期を統一
-            const wave =
-                Math.sin(phase * ZOOM_SPEED);
-
+            const moveX = REFRACTION_X * strength * Math.sin(phase);
+            const moveY = REFRACTION_Y * strength * Math.cos(phase);
+            const wave = Math.sin(phase * ZOOM_SPEED);
             const logZoom = wave >= 0
                 ? wave * Math.log(MAX_ZOOM)
                 : -wave * Math.log(MIN_ZOOM);
+            const zoomStrength = strength * logZoom;
+            const blurStrength = Math.pow(strength, BLUR_DECAY_POWER);
 
-            const zoom =
-                Math.exp(strength * logZoom * v.zoomScale);
+            for (const v of cells) {
+                const dx = moveX * v.refractionScale;
+                const dy = moveY * v.refractionScale;
+                const angle = v.rotation * strength;
+                const zoom = Math.exp(zoomStrength * v.zoomScale);
+                const scaleX = zoom * Math.pow(v.stretchX, strength);
+                const scaleY = zoom * Math.pow(v.stretchY, strength);
+                const blur = v.blur * blurStrength;
+                const blurIndex = Math.min(blurCache.length - 1,
+                    Math.max(0, Math.round(blur / BLUR_CACHE_STEP)));
 
-            // 縦横それぞれの拡大率
-            const scaleX =
-                zoom * Math.pow(v.stretchX, strength);
-
-            const scaleY =
-                zoom * Math.pow(v.stretchY, strength);
-
-            // ガラス片内部を描画
-            // ガラス片ごとのぼかし量
-            const blur =
-                v.blur * Math.pow(strength, BLUR_DECAY_POWER);
-
-            // ガラス片内部を描画
-            ctx.save();
-
-            // ヒント文字の不透明度
-            ctx.globalAlpha = introHeld ? 0 : textAlpha;
-
-            ctx.clip(v.path);
-
-            ctx.translate(
-                v.x + dx,
-                v.y + dy
-            );
-
-            ctx.rotate(angle);
-            ctx.scale(scaleX, scaleY);
-
-            // ガウシアンぼかしを適用
-            ctx.filter = blur > 0.01
-                ? `blur(${blur}px)`
-                : 'none';
-
-            ctx.drawImage(
-                source,
-                -v.x,
-                -v.y
-            );
-
-            ctx.restore();
-
+                ctx.save();
+                ctx.globalAlpha = textAlpha;
+                ctx.clip(v.path);
+                ctx.translate(v.x + dx, v.y + dy);
+                ctx.rotate(angle);
+                ctx.scale(scaleX, scaleY);
+                ctx.drawImage(blurCache[blurIndex], -v.x, -v.y);
+                ctx.restore();
+            }
         }
 
         // ========================================
@@ -998,6 +971,8 @@ function createDynamicPrismEffect({ ctx, W, H, host, textSize, drawText, shardCt
         drawShards(elapsed);
     }
     drawDynamicPrism.introDuration = TEXT_APPEAR_START;
+    drawDynamicPrism.shardsEnd = SHATTER_ENABLED && SHARDS_ENABLED
+        ? SHATTER_WAIT + SHARD_LIFETIME : 0;
     return drawDynamicPrism;
 }
 
@@ -1101,7 +1076,13 @@ function setupEffect(hint, host, selected = selectEffect(), holdIntro = false) {
         const t = holdIntro
             ? (releasedAt === null ? Math.min(elapsed, introDuration) : introDuration + Math.max(0, (now - releasedAt) / 1000))
             : elapsed;
+        const monitor = globalThis.QuizPerformanceMonitor;
+        const measureStart = monitor ? performance.now() : 0;
         ctx.clearRect(0, 0, W, H);
+        if (shardCanvas && elapsed >= (draw.shardsEnd ?? Infinity)) {
+            shardCanvas.remove();
+            shardCanvas = null;
+        }
         if (shardCanvas) {
             const boardRect = canvas.getBoundingClientRect();
             const shellRect = shardCanvas.getBoundingClientRect();
@@ -1114,6 +1095,7 @@ function setupEffect(hint, host, selected = selectEffect(), holdIntro = false) {
                 (boardRect.top - shellRect.top) / scaleY);
         }
         draw(t, elapsed, holdIntro && releasedAt === null);
+        monitor?.recordEffect(selected, performance.now() - measureStart);
         if (t >= (draw.introDuration ?? 0)) finishIntro();
         frame = requestAnimationFrame(render);
     };
