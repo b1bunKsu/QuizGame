@@ -5455,3 +5455,7 @@ body {
     width: 130px;
     font-size: 22px;
 }
+/* リザルト共有 */
+.result-simple-actions { display: flex; justify-content: center; gap: 18px; }
+.result-simple-actions .btn:disabled { opacity: .5; cursor: default; }
+.result-share-status { position: absolute; bottom: 22px; left: 0; width: 100%; text-align: center; font-size: 20px; pointer-events: none; }

@@ -6,7 +6,8 @@ class ResultView {
         this.onTitle = onTitle;
     }
 
-    render({ abandoned, challenge, score, resultRank, correctCount }) {
+    render(data) {
+        const { abandoned, challenge, score, resultRank, correctCount } = data;
         this.container.innerHTML = `
       <div class="result-simple screen-enter">
 
@@ -40,6 +41,7 @@ class ResultView {
 
           <div class="result-simple-actions">
               ${this.createButton('タイトル画面へ', 'title')}
+              ${abandoned ? '' : this.createButton('Xでシェア', 'share-x')}
           </div>
 
       </div>
@@ -47,5 +49,22 @@ class ResultView {
 
         this.container.querySelector('[data-action="title"]')
             ?.addEventListener('click', () => this.onTitle());
+        if (!abandoned) {
+            this.container.querySelector('[data-action="share-x"]')
+                ?.addEventListener('click', () => {
+                    const intent = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(this.shareText(data));
+                    window.open(intent, '_blank', 'noopener,noreferrer');
+                });
+        }
+    }
+
+    shareText(d) {
+        const perfect = !d.challenge && d.questionCount > 0 && d.correctCount === d.questionCount;
+        const url = "https://b1bunksu.github.io/QuizGame/";
+        return ['ノンジャンル検定に挑戦しました！', d.modeName,
+            `スコア：${d.score}点`,
+            ...(d.challenge ? [] : [`ランク：${d.resultRank}`]),
+            `正解数：${d.correctCount}${d.challenge ? '' : '/' + d.questionCount}問`,
+            ...(perfect ? ['全問正解達成！'] : []), '#ノンジャンル検定', url].join('\n');
     }
 }

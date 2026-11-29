@@ -1571,7 +1571,10 @@ function result(abandoned = false) {
     challenge: mode.isChallenge,
     score: state.score,
     resultRank: rank(state.score),
-    correctCount: state.correct
+    correctCount: state.correct,
+    modeName: mode.name,
+    questionCount: state.questions.length,
+    background: mode.background
   };
 
   mode.onResult(abandoned);
