@@ -18,6 +18,104 @@ function validRearrangement(q) {
 }
 
 // ========================================
+// 並べ替えクイズ専用シャッフル
+// ========================================
+
+function shuffleRearrangement(original) {
+
+  const TRIAL_COUNT = 100;
+  const CANDIDATE_COUNT = 10;
+
+  const n = original.length;
+  const candidates = new Map();
+
+  // シャッフル結果の評価
+  const evaluate = letters => {
+
+    let mismatch = 0;
+    let brokenPairs = 0;
+
+    // 正解と異なる位置の文字数
+    for (let i = 0; i < n; i++) {
+      if (letters[i] !== original[i]) {
+        mismatch++;
+      }
+    }
+
+    // 正解に存在しない隣接文字の数
+    for (let i = 0; i < n - 1; i++) {
+
+      let found = false;
+
+      for (let j = 0; j < n - 1; j++) {
+
+        if (
+          letters[i] === original[j] &&
+          letters[i + 1] === original[j + 1]
+        ) {
+          found = true;
+          break;
+        }
+      }
+
+      if (!found) {
+        brokenPairs++;
+      }
+    }
+
+    // 混ざり具合のスコア
+    return mismatch * 3 + brokenPairs * 2;
+  };
+
+  // 複数のシャッフル候補を生成
+  for (let i = 0; i < TRIAL_COUNT; i++) {
+
+    const letters = shuffle([...original]);
+
+    // 正解と完全に一致する候補は除外
+    if (letters.every((x, j) => x === original[j])) {
+      continue;
+    }
+
+    const key = JSON.stringify(letters);
+
+    if (candidates.has(key)) continue;
+
+    candidates.set(key, {
+      letters,
+      score: evaluate(letters)
+    });
+  }
+
+  // スコアが高い順に並べる
+  const ranked = [...candidates.values()]
+    .sort((a, b) => b.score - a.score);
+
+  // 十分に混ざった候補を抽出
+  if (ranked.length > 0) {
+
+    const bestScore = ranked[0].score;
+
+    const pool = ranked
+      .filter(x => x.score >= bestScore * 0.8)
+      .slice(0, CANDIDATE_COUNT);
+
+    return pool[
+      Math.floor(Math.random() * pool.length)
+    ].letters;
+  }
+
+  // 万が一、有効な候補がない場合
+  const fallback = [...original];
+  const index = fallback.findIndex(x => x !== fallback[0]);
+
+  [fallback[0], fallback[index]] =
+    [fallback[index], fallback[0]];
+
+  return fallback;
+}
+
+// ========================================
 // UI生成
 // ========================================
 
@@ -28,7 +126,7 @@ function createRearrangementUI(q, ui) {
   // ========================================
 
   const original = Array.from(q.answer);
-  const letters = shuffle([...original]);
+  const letters = shuffleRearrangement(original);
 
   // 最初から正解の並びにならないようにする
   if (letters.every((x, i) => x === original[i])) {
@@ -119,12 +217,15 @@ function createRearrangementUI(q, ui) {
       swapping = true;
       selected = -1;
 
+      // 内部データは即座に交換する
+      [letters[a], letters[b]] = [letters[b], letters[a]];
+
       // カード間の距離
       const distance = cards[b].offsetLeft - cards[a].offsetLeft;
 
       // アニメーション設定
       const animationOpts = {
-        duration: 180,
+        duration: 150,
         easing: 'ease-in-out'
       };
 
@@ -177,13 +278,11 @@ function createRearrangementUI(q, ui) {
         bAnim.finished
       ]).then(() => {
 
-        [letters[a], letters[b]] = [letters[b], letters[a]];
-
         swapping = false;
 
         if (
           state.questions[state.index] === q &&
-          !state.locked
+          ui.isConnected
         ) {
           render();
         }
@@ -198,7 +297,7 @@ function createRearrangementUI(q, ui) {
 
   ui.querySelector('#rearrange-ok').addEventListener('click', () => {
 
-    if (swapping || state.locked) return;
+    if (state.locked) return;
 
     answer(letters.join(''));
   });
