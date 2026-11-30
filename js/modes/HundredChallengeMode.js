@@ -84,13 +84,9 @@ class HundredChallengeMode extends BaseGameMode {
         if (state.correct >= this.targetCorrect) { this.showClear(); return; }
         if (state.lives <= 0) { result(); return; }
         if (state.index >= state.questions.length) {
-            const nextBatch = [...state.questionPool];
-            shuffle(nextBatch);
-            const previous = state.questions[state.index - 1];
-            if (nextBatch.length > 1 && nextBatch[0] === previous) {
-                [nextBatch[0], nextBatch[1]] = [nextBatch[1], nextBatch[0]];
-            }
-            state.questions.push(...nextBatch);
+            // 問題を使い切った場合も再出題しない。
+            result();
+            return;
         }
         showQuestion();
     }

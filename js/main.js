@@ -517,7 +517,10 @@ async function loadAndStart(fromIntro = false) {
     // 共通関数から問題を取得
     // ========================================
 
-    const supported = await loadSupportedQuestions();
+    const [supported] = await Promise.all([
+      loadSupportedQuestions(),
+      correctRateManager.loadStats()
+    ]);
 
     // ========================================
     // ゲームモードごとの問題抽出
@@ -1415,6 +1418,9 @@ function answer(value) {
 
     return;
   }
+  const rareCorrect = correct &&
+    correctRateManager.isRareCorrect(q);
+
   finalizeNationalRate(q, correct, value === null);
 
   const earned = correct ? ScoreManager.points(q, state.timeLimit, state.remaining) : 0;
@@ -1452,7 +1458,7 @@ function answer(value) {
       value === null
         ? 'timeout'
         : correct
-          ? 'correct'
+          ? (rareCorrect ? 'correct1' : 'correct')
           : 'incorrect'
     );
 
@@ -1498,7 +1504,7 @@ function answer(value) {
 
     hideQuestionText();
 
-    new QuestionView(app).showFeedback(correct, value === null);
+    new QuestionView(app).showFeedback(correct, value === null, rareCorrect);
   };
 
   // ========================================

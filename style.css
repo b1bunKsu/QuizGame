@@ -4776,7 +4776,7 @@ body {
     font-weight: bold;
     line-height: 1.2;
     color: white;
-    text-shadow: 0 1px 3px #000c;
+    text-shadow: 0 1px 3px #000;
     transform: translate(-30px, 10px);
 }
 
@@ -5455,7 +5455,112 @@ body {
     width: 130px;
     font-size: 22px;
 }
+
 /* リザルト共有 */
-.result-simple-actions { display: flex; justify-content: center; gap: 18px; }
-.result-simple-actions .btn:disabled { opacity: .5; cursor: default; }
-.result-share-status { position: absolute; bottom: 22px; left: 0; width: 100%; text-align: center; font-size: 20px; pointer-events: none; }
+.result-simple-actions {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+
+.result-simple-actions .btn:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.result-share-status {
+    position: absolute;
+    bottom: 22px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 20px;
+    pointer-events: none;
+}
+
+/* 難問正解 */
+.quiz-shell #feedback.feedback-visible.feedback-rare-correct {
+    color: rgb(255, 255, 64);
+    font-size: 100px;
+    white-space: nowrap;
+    text-shadow: 0 0 12px rgba(255, 128, 64, 1);
+    animation: java-correct-animation 200ms linear forwards !important;
+}
+
+@keyframes rare-correct-pop {
+    0% {
+        transform: translateX(-50%) scale(.6);
+        opacity: 0;
+    }
+
+    55% {
+        transform: translateX(-50%) scale(1.65);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(-50%) scale(1.5);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quiz-shell #feedback.feedback-visible.feedback-rare-correct {
+        animation: none !important;
+        transform: translateX(-50%) scale(1.5);
+    }
+}
+
+/* =========================================
+   星型パーティクル
+   ========================================= */
+
+.quiz-shell .rare-correct-particle {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    line-height: 1;
+    font-weight: bold;
+
+    pointer-events: none;
+    user-select: none;
+
+    text-shadow:
+        0 0 4px #FFD700,
+        0 0 10px #FFB300;
+
+    animation:
+        rare-correct-particle-burst 1150ms ease-out both;
+}
+
+
+/* 星の飛散アニメーション */
+
+@keyframes rare-correct-particle-burst {
+
+    0% {
+        transform:
+            translate(-50%, -50%) scale(0.25);
+
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    65% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translate(calc(-50% + var(--particle-x)),
+                calc(-50% + var(--particle-y))) rotate(var(--particle-rotation)) scale(0.5);
+
+        opacity: 0;
+    }
+}

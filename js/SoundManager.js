@@ -77,6 +77,7 @@ class SoundManager {
     static seNames = new Set([
         'click',
         'correct',
+        'correct1',
         'incorrect',
         'timeout',
         'kaitou',

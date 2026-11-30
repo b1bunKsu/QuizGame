@@ -10,9 +10,18 @@ class BaseGameMode {
     prepareQuestions(questions) {
         const filtered = this.filterQuestions(questions);
         if (!filtered.length) throw Error('対応形式の問題がありません');
-        shuffle(filtered);
-        state.questionPool = filtered;
-        state.questions = filtered.slice(0, this.questionCount);
+        const seen = new Set();
+        const unique = filtered.filter(q => {
+            const key = correctRateManager.key(q);
+            if (!key) return true;
+            const id = `${key.type}__${key.id}`;
+            if (seen.has(id)) return false;
+            seen.add(id);
+            return true;
+        });
+        const ordered = correctRateManager.weightedOrder(unique);
+        state.questionPool = ordered;
+        state.questions = ordered.slice(0, this.questionCount);
         state.index = 0;
     }
     reset() { state.lives = 5; state.streak = 0; }

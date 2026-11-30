@@ -160,14 +160,14 @@ class QuestionView {
       rensouHints.style.visibility = 'hidden';
     }
   }
-  showFeedback(correct, timeout) {
+  showFeedback(correct, timeout, rareCorrect = false) {
     const feedback = this.container.querySelector('#feedback');
     if (feedback) {
 
       feedback.textContent = timeout
         ? '時間切れ'
         : correct
-          ? '正解'
+          ? (rareCorrect ? '難問正解' : '正解')
           : '不正解';
 
       feedback.classList.add(
@@ -175,9 +175,13 @@ class QuestionView {
         timeout
           ? 'feedback-timeout'
           : correct
-            ? 'feedback-correct'
+            ? (rareCorrect ? 'feedback-rare-correct' : 'feedback-correct')
             : 'feedback-incorrect'
       );
+
+      if (correct && !timeout && rareCorrect) {
+        this.createRareCorrectParticles(feedback);
+      }
     }
 
     const board = this.container.querySelector('.quiz-shell .board');
@@ -188,4 +192,69 @@ class QuestionView {
       );
     }
   }
+
+  createRareCorrectParticles(feedback) {
+
+    const PARTICLE_COUNT = 36;
+    const MIN_DISTANCE = 100;
+    const MAX_DISTANCE = 350;
+    const MIN_SIZE = 12;
+    const MAX_SIZE = 32;
+
+    const colors = [
+      '#FFD700',
+      '#FFF4B0',
+      '#FFFFFF',
+      '#FFB52E'
+    ];
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+
+      const particle = document.createElement('span');
+
+      particle.className = 'rare-correct-particle';
+      particle.textContent = i % 3 === 0 ? '✦' : '★';
+
+      const angle =
+        (Math.PI * 2 * i) / PARTICLE_COUNT;
+
+      const distance =
+        MIN_DISTANCE +
+        Math.random() * (MAX_DISTANCE - MIN_DISTANCE);
+
+      const size =
+        MIN_SIZE +
+        Math.random() * (MAX_SIZE - MIN_SIZE);
+
+      particle.style.setProperty(
+        '--particle-x',
+        `${Math.cos(angle) * distance}px`
+      );
+
+      particle.style.setProperty(
+        '--particle-y',
+        `${Math.sin(angle) * distance * 0.65}px`
+      );
+
+      particle.style.setProperty(
+        '--particle-rotation',
+        `${Math.random() * 720 - 360}deg`
+      );
+
+      particle.style.fontSize = `${size}px`;
+
+      particle.style.color =
+        colors[Math.floor(Math.random() * colors.length)];
+
+      particle.style.animationDelay =
+        `${Math.random() * 100}ms`;
+
+      feedback.appendChild(particle);
+
+      particle.addEventListener('animationend', () => {
+        particle.remove();
+      }, { once: true });
+    }
+  }
+
 }
