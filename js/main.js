@@ -1583,7 +1583,8 @@ function result(abandoned = false) {
     background: mode.background
   };
 
-  mode.onResult(abandoned);
+  data.showCurrentRank = !abandoned && mode instanceof StandardMode;
+  data.rankingResult = mode.onResult(abandoned);
   new ResultView(app, button, () => title()).render(data);
 }
 

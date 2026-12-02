@@ -5564,3 +5564,17 @@ body {
         opacity: 0;
     }
 }
+/* リザルト：今回の順位 */
+.result-current-rank {
+    width: 100%;
+    border-top: 1px solid rgba(255,255,255,.4);
+    padding-top: 12px;
+    margin-top: 8px;
+    text-align: center;
+}
+.result-current-rank-value {
+    font-size: 40px;
+    font-weight: bold;
+    line-height: 1.25;
+    color: #FFD700;
+}

@@ -37,6 +37,12 @@ class ResultView {
                   ${score}
               </div>
 
+            ${data.showCurrentRank ? `
+                <div class="result-current-rank">
+                    <div class="result-simple-label">今回の順位</div>
+                    <div class="result-current-rank-value" aria-live="polite">順位取得中…</div>
+                </div>
+            ` : ''}
           </div>
 
           <div class="result-simple-actions">
@@ -46,6 +52,18 @@ class ResultView {
 
       </div>
   `;
+
+        const rankValue = this.container.querySelector('.result-current-rank-value');
+        if (rankValue) {
+            Promise.resolve(data.rankingResult).then(result => {
+                if (!rankValue.isConnected) return;
+                const rank = result?.currentRank;
+                rankValue.textContent = Number.isSafeInteger(rank) && rank > 0
+                    ? `${rank.toLocaleString('ja-JP')}位` : '順位取得不可';
+            }).catch(() => {
+                if (rankValue.isConnected) rankValue.textContent = '順位取得不可';
+            });
+        }
 
         this.container.querySelector('[data-action="title"]')
             ?.addEventListener('click', () => this.onTitle());
