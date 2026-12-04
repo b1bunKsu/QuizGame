@@ -1,6 +1,35 @@
 class StandardMode extends BaseGameMode {
     get name() { return 'スタンダード'; }
     get background() { return 'assets/images/background.jpg'; }
+    nationalRecord = null;
+
+    async loadNationalRecord() {
+        this.nationalRecord = null;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4000);
+        try {
+            const ranking = await RankingManager.load(controller.signal);
+            const score = ranking[0]?.score;
+            if (Number.isSafeInteger(score) && score >= 0) {
+                this.nationalRecord = score;
+            }
+        } catch (error) {
+            console.warn('全国記録の取得失敗:', error);
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    rankCaption() {
+        if (rank(state.score) !== 'SSS') return super.rankCaption();
+        return '全国記録';
+    }
+
+    rankTarget() {
+        if (rank(state.score) !== 'SSS') return super.rankTarget();
+        return this.nationalRecord ?? '—';
+    }
+
     onResult(abandoned) {
         const score = state.score;
         const key = 'quizgame_web_best_STANDARD';

@@ -519,7 +519,10 @@ async function loadAndStart(fromIntro = false) {
 
     const [supported] = await Promise.all([
       loadSupportedQuestions(),
-      correctRateManager.loadStats()
+      correctRateManager.loadStats(),
+      state.mode === 'STANDARD'
+        ? GameModeManager.current.loadNationalRecord()
+        : Promise.resolve()
     ]);
 
     // ========================================
