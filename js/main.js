@@ -15,7 +15,7 @@ const stage = document.querySelector('#stage');
 
 
 const state = {
-  name: 'PLAYER',
+  name: localStorage.getItem('rikeikentei_web_player_name') || 'PLAYER',
   questions: [],
   index: 0,
   score: 0,

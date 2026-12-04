@@ -46,14 +46,50 @@ class TitleView {
   }
 
   bind({ onStart, onSettings, onTutorial, onRanking }) {
-    const modes = { standard: 'STANDARD', highspeed: 'HIGH_SPEED', hundred: 'HUNDRED_CHALLENGE' };
+
+    // ========================================
+    // プレイヤー名の自動保存
+    // ========================================
+
+    const nameInput = this.container.querySelector('#name');
+
+    nameInput.addEventListener('input', () => {
+      try {
+        localStorage.setItem(
+          'quizgame_web_player_name',
+          nameInput.value.trim()
+        );
+      } catch (e) {
+        console.warn(e);
+      }
+    });
+
+    // ========================================
+    // ボタン操作
+    // ========================================
+
+    const modes = {
+      standard: 'STANDARD',
+      highspeed: 'HIGH_SPEED',
+      hundred: 'HUNDRED_CHALLENGE'
+    };
+
     this.container.querySelectorAll('[data-action]').forEach(el => {
       el.addEventListener('click', () => {
+
         const action = el.dataset.action;
-        if (Object.hasOwn(modes, action)) onStart(modes[action]);
-        else if (action === 'tutorial') onTutorial(this.container.querySelector('#name').value.trim() || 'PLAYER');
-        else if (action === 'ranking') onRanking(this.container.querySelector('#name').value.trim() || 'PLAYER');
-        else if (action === 'settings') onSettings(this.container.querySelector('#name').value.trim() || 'PLAYER');
+        const name = nameInput.value.trim() || 'PLAYER';
+
+        if (Object.hasOwn(modes, action)) {
+          onStart(modes[action]);
+        } else if (action === 'tutorial') {
+          onTutorial(name);
+        } else if (action === 'ranking') {
+          onRanking(name);
+        } else if (action === 'settings') {
+          onSettings(name);
+        }
+
       });
     });
   }
