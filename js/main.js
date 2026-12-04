@@ -245,7 +245,7 @@ function title(message = '') {
 
   // 保存されたプレイヤー名を復元
   state.name =
-    localStorage.getItem('rikeikentei_web_player_name')
+    localStorage.getItem('quizgame_web_player_name')
     || 'PLAYER';
 
   view.render({ name: state.name, bestScore, message });
