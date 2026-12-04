@@ -54,14 +54,12 @@ class TitleView {
     const nameInput = this.container.querySelector('#name');
 
     nameInput.addEventListener('input', () => {
-      try {
-        localStorage.setItem(
-          'quizgame_web_player_name',
-          nameInput.value.trim()
-        );
-      } catch (e) {
-        console.warn(e);
-      }
+      localStorage.setItem(
+        'rikeikentei_web_player_name',
+        nameInput.value.trim()
+      );
+
+      console.log('名前を保存:', nameInput.value.trim());
     });
 
     // ========================================

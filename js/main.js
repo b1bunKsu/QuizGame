@@ -242,7 +242,14 @@ function title(message = '') {
   }
 
   const view = new TitleView(app, button, esc);
+
+  // 保存されたプレイヤー名を復元
+  state.name =
+    localStorage.getItem('rikeikentei_web_player_name')
+    || 'PLAYER';
+
   view.render({ name: state.name, bestScore, message });
+
   gameExtension.onTitle?.();
   view.bind({
     onStart: startFromTitle,
