@@ -78,7 +78,13 @@ class ResultView {
 
     shareText(d) {
         const perfect = !d.challenge && d.questionCount > 0 && d.correctCount === d.questionCount;
-        const url = "https://b1bunksu.github.io/QuizGame/";
+        const isPlicy =
+            location.hostname === 'plicy.net' ||
+            location.hostname.endsWith('.plicy.net');
+
+        const url = isPlicy
+            ? "https://plicy.net/GamePlay/242901"
+            : "https://b1bunksu.github.io/QuizGame/";
         return ['ノンジャンル検定に挑戦しました！', d.modeName,
             `スコア：${d.score}点`,
             ...(d.challenge ? [] : [`ランク：${d.resultRank}`]),
