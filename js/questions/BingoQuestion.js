@@ -28,7 +28,7 @@ class BingoQuestion extends BaseQuestion {
         if (!Array.isArray(q.answer)) return false;
         if (!Array.isArray(q.choices)) return false;
 
-        if (q.answer.length < 4) return false;
+        if (q.answer.length < 3) return false;
         if (q.answer.length > 6) return false;
 
         const all = [...q.answer, ...q.choices];
@@ -75,14 +75,15 @@ class BingoQuestion extends BaseQuestion {
             // ビンゴ不可能な配置は除外
             if (validLines.length === 0) continue;
 
+            // ビンゴに使用できない正解候補が存在するか
             const linePositions = new Set(validLines.flat());
 
-            // ビンゴに使えない正解候補があるか
             const hasTrap = positions.some(
                 i => !linePositions.has(i)
             );
 
-            if (!hasTrap) continue;
+            // 正解候補が4個以上の場合のみ罠を必須とする
+            if (answers.length >= 4 && !hasTrap) continue;
 
             patterns.push(positions);
         }
