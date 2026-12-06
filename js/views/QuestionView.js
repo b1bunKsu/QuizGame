@@ -20,7 +20,8 @@ class QuestionView {
       RENSOU: '連想クイズ',
       EFFECT: 'エフェクトクイズ',
       POLYHEDRON: 'キューブクイズ',
-      IMAGE_TOUCH: '画像タッチクイズ'
+      IMAGE_TOUCH: '画像タッチクイズ',
+      BINGO: 'ビンゴクイズ'
     };
 
     this.container.innerHTML = `

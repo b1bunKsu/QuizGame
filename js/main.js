@@ -15,7 +15,7 @@ const stage = document.querySelector('#stage');
 
 
 const state = {
-  name: localStorage.getItem('rikeikentei_web_player_name') || 'PLAYER',
+  name: localStorage.getItem('quizgame_web_player_name') || 'PLAYER',
   questions: [],
   index: 0,
   score: 0,
@@ -155,7 +155,7 @@ function bind(actions) {
 }
 
 const FILES = [
-  'choices.json',
+  'choice.json',
   'ox.json',
   'multiple_choice.json',
   'one_way.json',
@@ -171,7 +171,8 @@ const FILES = [
   'rensou.json',
   'effect.json',
   'polyhedron.json',
-  'image_touch.json'
+  'image_touch.json',
+  'bingo.json'
 ];
 
 
@@ -218,7 +219,7 @@ function title(message = '') {
   clearTimer();
 
   // ========================================
-  // スタンダードモードの自己ベスト取得
+  // ノンジャンル検定モードの自己ベスト取得
   // ========================================
 
   let bestScore = 0;
@@ -491,6 +492,7 @@ async function loadSupportedQuestions() {
         validEffect(q) ||
         validPolyhedron(q) ||
         validImageTouch(q) ||
+        BingoQuestion.isValid(q) ||
 
         (
           ['NUMBER', 'KANA', 'KATAKANA'].includes(q.type) &&
@@ -1386,7 +1388,7 @@ function answer(value) {
         : q.type === 'LINE_MATCHING'
           ? value === true
 
-          : q.type === 'IMAGE_TOUCH'
+          : q.type === 'IMAGE_TOUCH' || q.type === 'BINGO'
             ? value === true
 
             : q.type === 'GROUP'

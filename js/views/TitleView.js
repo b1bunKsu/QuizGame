@@ -21,9 +21,7 @@ class TitleView {
       >
 
       <div class="btns mode-buttons">
-        ${this.createButton('スタンダード', 'standard')}
-        ${this.createButton('ハイスピード', 'highspeed')}
-        ${this.createButton('100問チャレンジ', 'hundred')}
+        ${this.createButton('スタート', 'standard')}
       </div>
       
       <div class="title-secondary-buttons">
@@ -33,7 +31,7 @@ class TitleView {
 
       <!-- 自己ベスト表示 -->
       <div class="title-best-score">
-        <span class="title-best-label">スタンダードのベストスコア</span>
+        <span class="title-best-label">ベストスコア</span>
       </div>
       <div class="title-best-score">
         <span class="title-best-value">${bestScore}</span>
@@ -55,7 +53,7 @@ class TitleView {
 
     nameInput.addEventListener('input', () => {
       localStorage.setItem(
-        'rikeikentei_web_player_name',
+        'quizgame_web_player_name',
         nameInput.value.trim()
       );
 

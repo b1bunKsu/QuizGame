@@ -83,8 +83,8 @@ class ResultView {
             location.hostname.endsWith('.plicy.net');
 
         const url = isPlicy
-            ? "https://plicy.net/GamePlay/242901"
-            : "https://b1bunksu.github.io/QuizGame/";
+            ? "https://plicy.net/GamePlay/243186"
+            : "https://b1bunksu.github.io/RikeiKentei/";
         return ['ノンジャンル検定に挑戦しました！', d.modeName,
             `スコア：${d.score}点`,
             ...(d.challenge ? [] : [`ランク：${d.resultRank}`]),

@@ -5133,6 +5133,251 @@ body {
     text-shadow: 0 1px 3px #000;
 }
 
+/* =========================================================
+   ビンゴクイズ
+   ========================================================= */
+
+.quiz-shell .fx-bingo {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    transform: translate(0px, 90px);
+}
+
+/* ========================================
+   盤面
+   ======================================== */
+
+.quiz-shell .fx-bingo-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 360px);
+    grid-template-rows: repeat(3, 72px);
+
+    gap: 8px;
+
+    transform: translate(0px, 0px);
+}
+
+/* ========================================
+   選択肢パネル
+   ======================================== */
+
+.quiz-shell .fx-bingo-cell {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    padding: 5px 10px;
+
+    font-family: inherit;
+    font-size: 26px;
+    font-weight: bold;
+
+    color: white;
+    text-shadow: 0 0 3px #000, 0 0 2px #000;
+
+    background: var(--fx-panel);
+    border: 2px solid #000;
+    border-radius: 0;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+
+    transform: translate(0px, 0px);
+}
+
+/* ホバー */
+
+.quiz-shell .fx-bingo-cell:not(:disabled):hover {
+    background: var(--fx-hover);
+}
+
+/* 押下 */
+
+.quiz-shell .fx-bingo-cell:not(:disabled):active {
+    background: var(--fx-pressed);
+}
+
+/* ========================================
+   選択済み：黄色ハイライト
+   ======================================== */
+
+.quiz-shell .fx-bingo-cell.selected,
+.quiz-shell .fx-bingo-cell.selected:not(:disabled):hover,
+.quiz-shell .fx-bingo-cell.selected:not(:disabled):active {
+    background: var(--fx-selected);
+    border-color: #000;
+    color: white;
+
+    cursor: default;
+}
+
+/* ========================================
+   選択回数表示
+   ======================================== */
+
+.quiz-shell .fx-bingo-counter {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    transform: translate(0px, 0px);
+}
+
+.quiz-shell .fx-bingo-dot {
+    width: 14px;
+    height: 14px;
+
+    box-sizing: border-box;
+
+    background: var(--fx-panel);
+    border: 2px solid #000;
+    border-radius: 50%;
+}
+
+/* 選択済み */
+
+.quiz-shell .fx-bingo-dot.active {
+    background: var(--fx-selected);
+}
+
+/* ========================================
+   ビンゴ成立ライン
+   ======================================== */
+
+.quiz-shell .fx-bingo-grid {
+    position: relative;
+}
+
+.quiz-shell .fx-bingo-line-layer {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+    pointer-events: none;
+
+    z-index: 10;
+}
+
+.quiz-shell .fx-bingo-line {
+    stroke: #ffff00;
+    stroke-width: 4px;
+    stroke-linecap: round;
+
+    opacity: 0.3;
+
+    filter: drop-shadow(0 0 4px #000);
+
+    z-index: 10;
+
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+
+    animation: bingo-line-draw 0.2s ease-out forwards;
+}
+
+@keyframes bingo-line-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* ========================================
+   ビンゴクイズ：不正解マーク専用レイヤー
+   ======================================== */
+
+.quiz-shell .fx-bingo-wrong-layer {
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+
+    pointer-events: none;
+
+    z-index: 20;
+
+    opacity: 0;
+}
+
+/* 不正解表示と同時に表示 */
+
+.quiz-shell:has(#feedback.feedback-visible.feedback-incorrect) .fx-bingo-wrong-layer {
+
+    opacity: 0.5;
+}
+
+/* ========================================
+   ビンゴクイズ：ビンゴ不成立表示
+   ======================================== */
+
+.quiz-shell .fx-bingo-failed {
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-family: "NotoJP", sans-serif;
+    font-size: 60px;
+    font-weight: bold;
+
+    color: rgb(0, 128, 255);
+
+    text-shadow: 0 0 4px #000;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+
+    z-index: 30;
+
+    opacity: 0;
+}
+
+/* 不正解表示と同時に表示 */
+
+.quiz-shell:has(#feedback.feedback-visible.feedback-incorrect) .fx-bingo-failed {
+
+    opacity: 1;
+}
+
+/* ========================================
+   解答確定後
+   ======================================== */
+
+.quiz-shell.answer-disabled .fx-bingo-cell {
+    opacity: 0.5 !important;
+    pointer-events: none;
+    cursor: default;
+}
+
 /* ========================================
    タイトル画面：自己ベスト表示
    ======================================== */
@@ -5564,14 +5809,16 @@ body {
         opacity: 0;
     }
 }
+
 /* リザルト：今回の順位 */
 .result-current-rank {
     width: 100%;
-    border-top: 1px solid rgba(255,255,255,.4);
+    border-top: 1px solid rgba(255, 255, 255, .4);
     padding-top: 12px;
     margin-top: 8px;
     text-align: center;
 }
+
 .result-current-rank-value {
     font-size: 40px;
     font-weight: bold;
