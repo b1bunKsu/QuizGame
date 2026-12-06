@@ -21,7 +21,9 @@ class TitleView {
       >
 
       <div class="btns mode-buttons">
-        ${this.createButton('スタート', 'standard')}
+          ${this.createButton('スタンダード', 'standard')}
+          ${this.createButton('ハイスピード', 'highspeed')}
+          ${this.createButton('100問チャレンジ', 'hundred')}
       </div>
       
       <div class="title-secondary-buttons">
