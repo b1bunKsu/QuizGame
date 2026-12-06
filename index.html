@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <title>ノンジャンル検定</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="page.css">
     <link rel="icon" type="image/png" href="./favicon.png">
@@ -14,15 +13,15 @@
     <meta name="description" content="一般常識・学問・ゲーム・アニメ・雑学など、幅広いジャンルから出題される無料ブラウザクイズゲーム。多彩なクイズ形式で全国ランキングに挑戦しよう！">
     <meta name="author" content="b1bunKsu">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://b1bunksu.github.io/Non-Genre/">
+    <link rel="canonical" href="https://b1bunksu.github.io/QuizGame/">
 
     <!-- OGP -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ノンジャンル検定">
     <meta property="og:title" content="ノンジャンル検定">
     <meta property="og:description" content="ジャンルの垣根を越えて、あなたの知識に挑戦！ 多彩な形式で楽しめる無料クイズゲーム。">
-    <meta property="og:url" content="https://b1bunksu.github.io/Non-Genre/">
-    <meta property="og:image" content="https://b1bunksu.github.io/Non-Genre/ogp.png">
+    <meta property="og:url" content="https://b1bunksu.github.io/QuizGame/">
+    <meta property="og:image" content="https://b1bunksu.github.io/QuizGame/ogp.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="ja_JP">
@@ -56,7 +55,6 @@
             font-variant-numeric: tabular-nums;
         }
     </style>
-    <meta name="robots" content="noindex, nofollow">
 </head>
 
 <body class="portal-page">
@@ -106,6 +104,15 @@
             </div>
         </div>
         <div class="portal-gamefoot"><span>PC・スマートフォン対応</span></div>
+        <section class="portal-section portal-share" aria-label="ゲームの共有">
+            <p class="portal-kicker">SHARE</p>
+            <div class="share-buttons">
+                <button type="button" id="share-native" class="share-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.5L15.3 6.5M8.7 13.5L15.3 17.5"/></svg>シェアする</button>
+                <button type="button" id="share-x" class="share-button"><span aria-hidden="true">𝕏</span> Xでシェア</button>
+                <button type="button" id="share-copy" class="share-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span id="share-copy-label">URLをコピー</span></button>
+            </div>
+            <p id="share-status" class="share-status" aria-live="polite"></p>
+        </section>
         <section class="portal-section" id="about">
             <p class="portal-kicker">ABOUT THE GAME</p>
             <h1>知識とスピードで、限界に挑戦。</h1>
@@ -205,6 +212,7 @@
     <script defer src="js/views/TutorialView.js"></script>
     <script defer src="js/managers/TutorialManager.js"></script>
     <script defer src="js/main.js"></script>
+    <script defer src="js/share.js"></script>
 </body>
 
 </html>

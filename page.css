@@ -422,3 +422,16 @@ body.portal-page.portal-fullscreen {
 .portal-page textarea {
     font-family: inherit;
 }
+
+/* シェアボタン（公開ページ専用） */
+.portal-section.portal-share { margin-top: 16px; }
+.portal-share .share-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.portal-share .share-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; background: #203e2d; color: #e5f5eb; border: 1px solid #507b60; border-radius: 7px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.portal-share .share-button svg { width: 18px; height: 18px; flex-shrink: 0; }
+.portal-share .share-button:hover, .portal-share .share-button.copied { background: #355c43; border-color: #8fdfae; }
+.portal-share .share-button:active { background: #162b20; }
+.portal-share .share-button:focus-visible { outline: 2px solid #8fdfae; outline-offset: 3px; }
+.portal-share .share-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+@media (max-width: 700px) { .portal-share .share-button { padding: 9px 12px; font-size: 12px; } }
+
+body.portal-fullscreen .portal-share { display: none; }
