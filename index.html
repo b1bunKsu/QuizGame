@@ -98,6 +98,7 @@
     <main class="portal-content">
         <div class="portal-gamebar"><span>GAME SCREEN <small> / 16:9</small></span><button id="fullscreen-toggle"
                 type="button">⛶ フルスクリーン</button></div>
+
         <div id="game-frame">
             <div id="stage">
                 <section id="app" aria-live="polite"></section>
@@ -107,12 +108,60 @@
         <section class="portal-section portal-share" aria-label="ゲームの共有">
             <p class="portal-kicker">SHARE</p>
             <div class="share-buttons">
-                <button type="button" id="share-native" class="share-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.5L15.3 6.5M8.7 13.5L15.3 17.5"/></svg>シェアする</button>
-                <button type="button" id="share-x" class="share-button"><span aria-hidden="true">𝕏</span> Xでシェア</button>
-                <button type="button" id="share-copy" class="share-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span id="share-copy-label">URLをコピー</span></button>
+                <button type="button" id="share-native" class="share-button"><svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3" />
+                        <circle cx="6" cy="12" r="3" />
+                        <circle cx="18" cy="19" r="3" />
+                        <path d="M8.7 10.5L15.3 6.5M8.7 13.5L15.3 17.5" />
+                    </svg>シェアする</button>
+                <button type="button" id="share-x" class="share-button"><span aria-hidden="true">𝕏</span>
+                    Xでシェア</button>
+                <button type="button" id="share-copy" class="share-button"><svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path
+                            d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2" />
+                    </svg><span id="share-copy-label">URLをコピー</span></button>
             </div>
             <p id="share-status" class="share-status" aria-live="polite"></p>
         </section>
+
+        <!-- クイズ問題投稿 -->
+        <div class="question-submission">
+            <p class="question-submission-kicker">QUIZ SUBMISSION</p>
+            <a class="question-submission-button"
+                href="https://docs.google.com/forms/d/e/1FAIpQLSc2CLsa-MdaqoAZiu1Ea_lQrTBIQT47H_ZW4AQktCj9-s4oEg/viewform"
+                target="_blank" rel="noopener noreferrer">
+
+                <svg class="submission-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                    <path d="M12 20H4V4H16V10" />
+                    <path d="M8 8H12" />
+                    <path d="M8 12H11" />
+                    <path d="M14 15L20 9L23 12L17 18L13 19Z" />
+
+                </svg>
+
+                クイズ問題を投稿する
+
+                <svg class="submission-external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                    <path d="M13 5H19V11" />
+                    <path d="M19 5L10 14" />
+                    <path d="M19 13V19H5V5H11" />
+
+                </svg>
+
+            </a>
+
+            <p class="question-submission-note">
+                あなたの作った問題がゲームに登場するかも！
+            </p>
+
+        </div>
+
         <section class="portal-section" id="about">
             <p class="portal-kicker">ABOUT THE GAME</p>
             <h1>知識とスピードで、限界に挑戦。</h1>
