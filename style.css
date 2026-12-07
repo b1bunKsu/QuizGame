@@ -5825,3 +5825,66 @@ body {
     line-height: 1.25;
     color: #FFD700;
 }
+
+/* =========================================================
+   出題者パネル
+   ========================================================= */
+
+.quiz-shell .author-panel {
+    position: absolute;
+
+    /* 表示位置 */
+    top: 160px;
+    left: 30px;
+
+    /* パネルサイズ */
+    width: 200px;
+    height: 80px;
+
+    box-sizing: border-box;
+
+    /* 背景と枠線 */
+    background-color: rgba(0, 0, 0, 0.30);
+    border: 2px solid black;
+
+    /* 文字 */
+    font-family: "NotoJP", sans-serif;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 1px 3px #000;
+
+    /* 中央揃え */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    padding: 6px 8px;
+
+    pointer-events: none;
+    overflow: hidden;
+
+    transform: translate(0px, 0px);
+}
+
+/* 出題者の見出し */
+.quiz-shell .author-caption {
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+/* 出題者名 */
+.quiz-shell .author-name {
+    width: 100%;
+
+    font-size: 24px;
+    line-height: 1.2;
+
+    text-align: center;
+    white-space: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

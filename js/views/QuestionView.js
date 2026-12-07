@@ -49,6 +49,12 @@ class QuestionView {
           </div>
         </div>
 
+        <!-- 出題者パネル -->
+        <div class="author-panel">
+            <div class="author-caption">出題者</div>
+            <div class="author-name" id="author-name">？？？</div>
+        </div>
+
         <div class="quiz-heading">
           <div class="question-count">
             ${questionCaption

@@ -1331,7 +1331,38 @@ function disableQuestionButtons() {
 
 }
 
+// ========================================
+// 出題者名の公開
+// ========================================
+function revealQuestionAuthor() {
 
+  const question = state.questions[state.index];
+
+  const label = document.getElementById("author-name");
+
+  if (!question || !label) return;
+
+  // author未設定の既存問題は「びぶ」
+  const author = question.author === undefined
+    ? "びぶ*´"
+    : String(question.author ?? "").trim() || "匿名";
+
+  label.textContent = author;
+
+  // 基本文字サイズ
+  let fontSize = 24;
+
+  label.style.fontSize = `${fontSize}px`;
+
+  // 長い名前は自動縮小
+  while (
+    label.scrollWidth > label.clientWidth &&
+    fontSize > 14
+  ) {
+    fontSize--;
+    label.style.fontSize = `${fontSize}px`;
+  }
+}
 
 function answer(value) {
 
@@ -1339,6 +1370,9 @@ function answer(value) {
 
   // 二重解答防止
   state.locked = true;
+
+  // 出題者名を公開
+  revealQuestionAuthor();
 
   // 入力禁止
   setQuestionInputEnabled(false);
