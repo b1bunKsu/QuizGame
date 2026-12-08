@@ -1,7 +1,7 @@
 // 共通クイズ画面の描画。ゲームルールやタイマーの進行は main.js に残す。
 class QuestionView {
   constructor(container) { this.container = container; }
-  render({ type, limit, rankCaption, rankClass, rankTarget, questionCaption, playerCaption, playerScore, progress }) {
+  render({ type, limit, rankCaption, rankClass, rankTarget, questionCaption, playerCaption, playerScore, progress, imagePath }) {
     const names = {
       OX: 'OXクイズ',
       CHOICE: '四択クイズ',
@@ -83,6 +83,14 @@ class QuestionView {
 
       <section class="question-center">
         <div class="board">
+          ${imagePath ? `
+            <img
+              class="question-background-image"
+              src="${esc(imagePath)}"
+              alt=""
+              aria-hidden="true"
+            >
+          ` : ''}
           <div class="question question-wipe-container"></div>
         </div>
 
@@ -114,6 +122,11 @@ class QuestionView {
     </div>
   `;
 
+    const backgroundImage = this.container.querySelector('.question-background-image');
+    if (backgroundImage) {
+      backgroundImage.addEventListener('error', () => backgroundImage.remove(), { once: true });
+    }
+
   }
   updateTimer(remaining, timeLimit) {
     const clock = this.container.querySelector('#clock');
@@ -142,6 +155,27 @@ class QuestionView {
     }
 
   }
+
+  hideBackgroundImage() {
+    const image = this.container.querySelector(
+      '.question-background-image'
+    );
+
+    if (image) {
+      image.classList.remove('background-image-visible');
+    }
+  }
+
+  showBackgroundImage() {
+    const image = this.container.querySelector(
+      '.question-background-image'
+    );
+
+    if (image) {
+      image.classList.add('background-image-visible');
+    }
+  }
+
   hideText() {
     // ========================================
     // 通常の問題文を非表示

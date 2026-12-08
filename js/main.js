@@ -15,7 +15,7 @@ const stage = document.querySelector('#stage');
 
 
 const state = {
-  name: localStorage.getItem('quizgame_web_player_name') || 'PLAYER',
+  name: localStorage.getItem('rikeikentei_web_player_name') || 'PLAYER',
   questions: [],
   index: 0,
   score: 0,
@@ -179,7 +179,7 @@ const FILES = [
 function readSettings() {
   try {
     const x = JSON.parse(
-      localStorage.getItem('quizgame_web_settings') || '{}'
+      localStorage.getItem('rikeikentei_web_settings') || '{}'
     );
 
     state.qwerty = Boolean(x.qwerty);
@@ -200,7 +200,7 @@ function readSettings() {
 function saveSettings() {
   try {
     localStorage.setItem(
-      'quizgame_web_settings',
+      'rikeikentei_web_settings',
       JSON.stringify({
         qwerty: state.qwerty,
         masterVolume: state.masterVolume,
@@ -219,14 +219,14 @@ function title(message = '') {
   clearTimer();
 
   // ========================================
-  // ノンジャンル検定モードの自己ベスト取得
+  // 理系検定モードの自己ベスト取得
   // ========================================
 
   let bestScore = 0;
 
   try {
     bestScore = Number(
-      localStorage.getItem('quizgame_web_best_STANDARD')
+      localStorage.getItem('rikeikentei_web_best_STANDARD')
     ) || 0;
   } catch (e) {
     console.warn(e);
@@ -246,7 +246,7 @@ function title(message = '') {
 
   // 保存されたプレイヤー名を復元
   state.name =
-    localStorage.getItem('quizgame_web_player_name')
+    localStorage.getItem('rikeikentei_web_player_name')
     || 'PLAYER';
 
   view.render({ name: state.name, bestScore, message });
@@ -1030,9 +1030,12 @@ function startQuestionWipe() {
     if (cancelled) return;
 
 
-    // EFFECT / POLYHEDRON限定
+    // EFFECT / POLYHEDRON / 画像付き問題
     // 問題文を表示し終えたら半透明にする
-    if (['EFFECT', 'POLYHEDRON'].includes(q.type)) {
+    if (
+      ['EFFECT', 'POLYHEDRON'].includes(q.type) ||
+      (q.imagePath && q.type !== 'IMAGE_TOUCH')
+    ) {
 
       await animate(question, [
         { opacity: 1 },
@@ -1130,7 +1133,10 @@ function showQuestion() {
     questionCaption: GameModeManager.current.questionCaption(),
     playerCaption: gameExtension.playerCaption?.() ?? GameModeManager.current.playerCaption(),
     playerScore: GameModeManager.current.playerScore(),
-    progress: !gameExtension.isPractice?.() && GameModeManager.current.showProgress ? progressMarkup() : null
+    progress: !gameExtension.isPractice?.() && GameModeManager.current.showProgress ? progressMarkup() : null,
+    imagePath: q.imagePath
+      ? new URL(q.imagePath, TutorialManager.active && q.type === 'IMAGE_TOUCH' ? document.baseURI : BASE).href
+      : null,
   });
 
   if (TutorialManager.active) new TutorialView(app).instruction(q);
@@ -1194,6 +1200,12 @@ function showQuestion() {
 
       if (!ui.isConnected || state.activeQuestion !== questionInstance || state.locked) return;
     }
+
+    // ========================================
+    // 問題画像を表示
+    // ========================================
+
+    new QuestionView(app).showBackgroundImage();
 
     // ========================================
     // 問題文ワイプ開始
